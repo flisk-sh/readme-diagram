@@ -1,6 +1,6 @@
 import { loadRepo, readmeEditUrl, validRepo } from './github.js';
 import { buildModel, quality } from './model.js';
-import { parseRepoInput } from './repo-input.js';
+import { parseRepoInput, githubUrlPath } from './repo-input.js';
 import { renderSvg } from './render.js';
 import { authorizeUrl, clearNonceCookie, exchangeCode, newNonce, nonceCookie, readNonce, signState, verifyState } from './auth.js';
 import { APPLE_TOUCH_PNG, FAVICON_ICO } from './icons.js';
@@ -90,6 +90,10 @@ const app = {
       }
       if (md.length > 400_000) return new Response('README too large', { status: 413 });
       return new Response(renderSvg(buildModel(md)), { headers: { ...SVG, 'cache-control': 'no-store' } });
+    }
+    if (request.method === 'GET') {
+      const canonical = githubUrlPath(url.pathname);
+      if (canonical) return Response.redirect(`${origin}${canonical}`, 301);
     }
     const pm = url.pathname.match(/^\/([^/]+)\/([^/]+)$/);
     if (pm && request.method === 'GET' && !/\.(svg|json)$/.test(pm[2])) {

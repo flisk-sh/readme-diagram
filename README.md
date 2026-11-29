@@ -3,6 +3,7 @@
 Turn any GitHub README into an animated SVG diagram. No LLM: it reads headings, code fences and the stack the README mentions, then draws the same three-card layout as Flisk's ecosystem diagram.
 
 - `GET /<owner>/<repo>.svg` renders a repo's diagram (cached a day at the edge).
+- `GET /<owner>/<repo>` is the result page. A full GitHub address after the prefix also works (`/github.com/<owner>/<repo>`, `/https://github.com/<owner>/<repo>.git`, with or without `/tree/main` and the like) and redirects (301) to `/<owner>/<repo>`.
 - `POST /render` with Markdown in the body returns the SVG. Use `content-type: text/markdown`, `text/plain`, or `application/json` with a `markdown` string field; other content types get `415`.
 - `/` is a preview page with a copy-snippet button and an "Open README on GitHub" link.
 
