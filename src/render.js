@@ -1,5 +1,7 @@
 // Model -> animated SVG (1080x400): four cards, light and dark, same visual language as flisk's docs/assets/ecosystem.svg.
 
+import { takeWholeCharacters } from './text.js';
+
 const W = 1080;
 const H = 400;
 const WINDOW = 306;
@@ -8,7 +10,7 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const r1 = (n) => Math.round(n * 10) / 10;
 const pillW = (s) => r1(String(s).length * 6.95 + 16);
 const chipW = (s) => r1(String(s).length * 7.2 + 16);
-const clip = (s, n) => (s.length > n ? `${s.slice(0, Math.max(n - 1, 1))}…` : s);
+const clip = (s, n) => (s.length > n ? `${takeWholeCharacters(s, Math.max(n - 1, 1))}…` : s);
 
 // One highlight that walks through n items, `step` seconds each: keyframes in % of the whole cycle.
 function walk(name, n, step) {

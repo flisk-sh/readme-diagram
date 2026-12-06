@@ -16,7 +16,7 @@ export const SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="h
 const SVG = { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=3600, s-maxage=86400', 'access-control-allow-origin': '*' };
 
 // Bump when the renderer changes: it is part of the edge-cache key, so old diagrams are not served for a day.
-export const RENDER_VERSION = '12';
+export const RENDER_VERSION = '13';
 
 const app = {
   async fetch(request, env = {}, ctx) {

@@ -1,5 +1,7 @@
 // README markdown -> plain facts. No network, no LLM: headings, badges, code fences, lists.
 
+import { takeWholeCharacters } from './text.js';
+
 // A line only counts as a command when it starts with a program people actually run.
 const RUNNABLE = /^(npm|npx|pnpm|yarn|bun|bunx|deno|node|pip3?|pipx|uv|uvx|poetry|python3?|cargo|rustup|go|docker|docker-compose|make|git|gh|brew|curl|wget|sudo|apt|apt-get|dotnet|mvn|gradle|bundle|gem|composer|flisk|tilt|kubectl|helm|terraform|\.\/[\w.-]+|bash|sh)\s/;
 
@@ -64,7 +66,7 @@ export function parseReadme(md) {
   const badges = [...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1]);
   return {
     title,
-    tagline: tagline.length > 90 ? `${tagline.slice(0, 87).trimEnd()}...` : tagline,
+    tagline: tagline.length > 90 ? `${takeWholeCharacters(tagline, 87).trimEnd()}...` : tagline,
     sections: sections.filter((s) => !/^(table of contents|contents|toc)$/i.test(s.title)),
     commands,
     fenceLangs: [...fenceLangs],
