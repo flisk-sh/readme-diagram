@@ -1,5 +1,6 @@
 # Tests on every push and PR; the Worker ships on push to main after they pass.
-# Needs the repo secret CLOUDFLARE_API_TOKEN (Workers Scripts: Edit, Zone: Workers Routes: Edit).
+# CLOUDFLARE_API_TOKEN is made and replaced by flisk-sh/secrets. CLOUDFLARE_ACCOUNT_ID is an organization secret; without it
+# wrangler tries to look the account up, which an account-owned token cannot do.
 name: deploy
 
 on:
@@ -29,3 +30,4 @@ jobs:
       - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
