@@ -2,7 +2,7 @@ name = "readme-diagram"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
 
-# Custom domain on the flisk.si zone (Cloudflare account alex.dykyi).
+# Custom domain on the flisk.si zone.
 routes = [{ pattern = "diagram.flisk.si", custom_domain = true }]
 
 [vars]
