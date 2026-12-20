@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Deploy, check and roll back if broken
         # Checks the live site and rolls back a deploy that broke it (flisk-sh/.github ADR-0001). Added by flisk-sh/gel.
-        uses: flisk-sh/.github/actions/safe-deploy@main
+        uses: flisk-sh/.github/actions/safe-deploy@72b0d873614fe6a918f9e5b9025a7320661fd190 # main
         with:
           url: https://diagram.flisk.si
           deploy: |
