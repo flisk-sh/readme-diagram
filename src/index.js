@@ -3,11 +3,15 @@ import { buildModel, quality } from './model.js';
 import { parseRepoInput, githubUrlPath } from './repo-input.js';
 import { renderSvg } from './render.js';
 import { authorizeUrl, clearNonceCookie, exchangeCode, newNonce, nonceCookie, readNonce, signState, verifyState } from './auth.js';
-import { APPLE_TOUCH_PNG, FAVICON_ICO } from './icons.js';
+import { FAVICON_ICO_BASE64, ICON_SVG, TOUCH_PNG_BASE64 } from './icon.js';
 import { OG_PNG } from './og.js';
-import { ICON, donePage, page, resultPage } from './page.js';
+import { donePage, page, resultPage } from './page.js';
 import { PrError, createReadmePr } from './pr.js';
 import { withSecurityHeaders } from './security-headers.js';
+
+const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const FAVICON_ICO = bytes(FAVICON_ICO_BASE64);
+const APPLE_TOUCH_PNG = bytes(TOUCH_PNG_BASE64);
 
 // Search engines: crawl the page, skip the endpoints that render or sign in, and find the sitemap.
 export const ROBOTS = 'User-agent: *\nAllow: /\nDisallow: /render\nDisallow: /auth/\nDisallow: /check\n\nSitemap: https://diagram.flisk.si/sitemap.xml\n';
@@ -61,7 +65,7 @@ const app = {
     if (url.pathname === '/llms.txt') return new Response('# README Diagram\n\n> Render the structure of a GitHub README as an SVG diagram.\n\n## Links\n- [README Diagram](https://diagram.flisk.si/)\n- [Source](https://github.com/flisk-sh/readme-diagram)\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
     if (url.pathname === '/robots.txt') return new Response(ROBOTS, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
     if (url.pathname === '/sitemap.xml') return new Response(SITEMAP, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
-    if (url.pathname === '/icon.svg') return new Response(ICON, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
+    if (url.pathname === '/icon.svg') return new Response(ICON_SVG, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
     if (url.pathname === '/favicon.ico') return new Response(FAVICON_ICO, { headers: { 'content-type': 'image/x-icon', 'cache-control': 'public, max-age=86400' } });
     if (url.pathname === '/apple-touch-icon.png') return new Response(APPLE_TOUCH_PNG, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
     if (url.pathname === '/check' && request.method === 'GET') {
