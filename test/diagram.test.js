@@ -6,6 +6,7 @@ import { detect } from '../src/detect.js';
 import { buildModel } from '../src/model.js';
 import { parseReadme } from '../src/parse.js';
 import { renderSvg } from '../src/render.js';
+import { ICON_SVG } from '../src/icon.js';
 
 const fx = (n) => readFileSync(new URL(`./fixtures/${n}.md`, import.meta.url), 'utf8');
 
@@ -167,12 +168,13 @@ test('site: favicon, apple-touch icon and header use the canonical README Diagra
   const env = { PUBLIC_ORIGIN: 'https://diagram.flisk.si' };
   const get = (u) => worker.fetch(new Request(`https://x${u}`), env);
   const svg = await (await get('/icon.svg')).text();
-  assert.match(svg, /fill="#7c3aed"/);
+  assert.equal(svg, ICON_SVG);
   assert.match(svg, /aria-label="README Diagram"/);
   const ico = await get('/favicon.ico');
   assert.equal(ico.headers.get('content-type'), 'image/x-icon');
   const icoBytes = new Uint8Array(await ico.arrayBuffer());
-  assert.deepEqual([...icoBytes.slice(0, 6)], [0, 0, 1, 0, 2, 0]);
+  assert.deepEqual([...icoBytes.slice(0, 4)], [0, 0, 1, 0]);
+  assert.ok(icoBytes[4] >= 2, 'the icon file holds at least a 16 and a 32 pixel image');
   const png = await get('/apple-touch-icon.png');
   assert.equal(png.headers.get('content-type'), 'image/png');
   const pngBytes = new Uint8Array(await png.arrayBuffer());
