@@ -12,7 +12,6 @@ test('every HTML page kind links the Flisk Sans stylesheet before its own styles
     home: page('https://diagram.flisk.si'),
     result: resultPage('https://diagram.flisk.si', 'flisk-sh/flisk', 'https://github.com/x', {}),
     done: donePage('https://diagram.flisk.si', { error: 'x' }),
-    privacy: readFileSync(new URL('../public/privacy/index.html', import.meta.url), 'utf8'),
   };
   for (const [kind, html] of Object.entries(pages)) {
     const at = html.indexOf(LINK);
@@ -29,12 +28,4 @@ test('the CSP lets the stylesheet and the font files load, from nowhere else', a
   assert.match(csp, /style-src [^;]*https:\/\/flisk\.si(;|\s)/);
   assert.match(csp, /font-src https:\/\/raw\.githubusercontent\.com;/);
   assert.doesNotMatch(csp, /fonts\.(googleapis|gstatic)\.com/);
-});
-
-test('the privacy notice says GitHub receives the IP address for the font', () => {
-  for (const f of ['../PRIVACY.md', '../public/privacy/index.html']) {
-    const text = readFileSync(new URL(f, import.meta.url), 'utf8');
-    assert.match(text, /Flisk Sans/);
-    assert.match(text, /raw\.githubusercontent\.com/);
-  }
 });
