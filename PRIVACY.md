@@ -1,6 +1,6 @@
 # Privacy
 
-<!-- gel:privacy facts=7b2d4654 -->
+<!-- gel:privacy facts=d59bb11c -->
 
 This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows. Where GEL could not read a fact, the page says so.
 
@@ -21,7 +21,7 @@ The code calls or loads these hosts:
 - flisk.sh (a script: flisk.sh/a.js)
 - flisk.si (a script: flisk.si/assets/bar.js)
 
-The pages use the typeface Flisk Sans. Its stylesheet loads from flisk.si and its font files load from GitHub (raw.githubusercontent.com), so GitHub receives your IP address when your browser fetches them.
+The typeface, Flisk Sans, loads from GitHub (raw.githubusercontent.com, with its stylesheet from flisk.si), so GitHub receives your IP address.
 
 ## Signing in
 
@@ -35,4 +35,4 @@ GEL found nothing here in the code it can read.
 
 Questions or a request to remove your data: open an issue at https://github.com/flisk-sh/readme-diagram/issues.
 
-Last generated: 2026-12-22
+Last generated: 2026-12-23
