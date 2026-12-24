@@ -13,3 +13,8 @@ directory = "./public"
 PUBLIC_ORIGIN = "https://diagram.flisk.si"
 
 # Optional secret (raises the GitHub API rate limit): `wrangler secret put GITHUB_TOKEN`
+
+# Stored logs: errors and console lines, not a record of every request (invocation_logs).
+[observability.logs]
+enabled = true
+invocation_logs = false
