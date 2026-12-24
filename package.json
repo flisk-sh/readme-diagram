@@ -1,5 +1,6 @@
 {
   "name": "readme-diagram",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
