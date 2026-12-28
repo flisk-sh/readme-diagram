@@ -76,7 +76,7 @@ const form = (value = '') => `<form class="repo" action="/check" method="get" ro
 
 export function page(origin, { error = '', value = '' } = {}) {
   return layout({
-    title: 'README Diagram: your README as an animated SVG',
+    title: 'Flisk README Diagram: your README as an animated SVG',
     origin,
     body: `<main id="main-content" tabindex="-1"><section class="hero stage"><div class="wrap">
 <h1 class="grad">Your README, as an animated diagram</h1>
