@@ -7,6 +7,7 @@ import { FAVICON_ICO_BASE64, ICON_SVG, TOUCH_PNG_BASE64 } from './icon.js';
 import { OG_PNG } from './og.js';
 import { donePage, page, resultPage } from './page.js';
 import { PrError, createReadmePr } from './pr.js';
+import { notFoundPage } from './not-found.js';
 import { withSecurityHeaders } from './security-headers.js';
 
 const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
@@ -123,6 +124,7 @@ const app = {
       if (cache && ctx) ctx.waitUntil(cache.put(key, res.clone()));
       return res;
     }
+    if ((request.method === 'GET' || request.method === 'HEAD') && !url.pathname.startsWith('/api/')) return notFoundPage(request.method);
     return new Response('not found', { status: 404 });
   },
 };
