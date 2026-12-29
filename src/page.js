@@ -71,7 +71,7 @@ ${body}
 </body></html>`;
 }
 
-const form = (value = '') => `<form class="repo" action="/check" method="get" role="search"><input type="text" name="repo" value="${esc(value)}" placeholder="github.com/owner/repo" autocomplete="off" spellcheck="false" required aria-label="GitHub repository"><button type="submit">Make diagram</button></form>
+const form = (value = '') => `<form class="repo" action="/check" method="get" role="search"><input type="text" name="repo" value="${esc(value)}" placeholder="github.com/owner/repo" autocomplete="off" spellcheck="false" required aria-label="GitHub repository"${value ? '' : ' autofocus'}><button type="submit">Make diagram</button></form>
 <p class="chips">${EXAMPLES.map((e) => `<a class="chip" href="/${e}">${e}</a>`).join('')}</p>`;
 
 export function page(origin, { error = '', value = '' } = {}) {
